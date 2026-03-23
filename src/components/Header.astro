@@ -1,0 +1,217 @@
+---
+const navItems = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Equipo', href: '#equipo' },
+  { label: 'Testimonios', href: '#testimonios' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="12" fill="currentColor"/>
+        <path d="M32 12c-6 0-10 4-14 8-3 3-4 7-4 11 0 5 2 9 4 13 2 5 5 10 8 14 1 2 3 2 4 0 3-4 6-9 8-14 2-4 4-8 4-13 0-4-1-8-4-11C34 16 38 12 32 12z" fill="white"/>
+      </svg>
+      <span>DentalVida</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      {navItems.map((item) => (
+        <a href={item.href} class="nav-link">{item.label}</a>
+      ))}
+      <a href="#contacto" class="btn btn-primary nav-cta">Agendar Cita</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const nav = document.getElementById('nav')!;
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    toggle.classList.toggle('open');
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.classList.remove('open');
+    });
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 16px 0;
+    transition: all var(--transition);
+    background: transparent;
+  }
+
+  .header.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+    padding: 10px 0;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-white);
+    transition: color var(--transition);
+    letter-spacing: -0.02em;
+  }
+
+  .logo svg {
+    color: var(--color-white);
+    transition: color var(--transition);
+  }
+
+  .header.scrolled .logo {
+    color: var(--color-primary);
+  }
+
+  .header.scrolled .logo svg {
+    color: var(--color-primary);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color var(--transition);
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transition: width var(--transition);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .header.scrolled .nav-link {
+    color: var(--color-text-light);
+  }
+
+  .header.scrolled .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-cta {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--color-white);
+    transition: all var(--transition);
+    border-radius: 2px;
+  }
+
+  .header.scrolled .menu-toggle span {
+    background: var(--color-primary);
+  }
+
+  .menu-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: var(--color-white);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 100px 32px 32px;
+      gap: 24px;
+      transition: right var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nav.open {
+      right: 0;
+    }
+
+    .nav-link {
+      color: var(--color-text) !important;
+      font-size: 1.1rem;
+    }
+
+    .nav-cta {
+      width: 100%;
+      justify-content: center;
+      margin-top: 16px;
+    }
+  }
+</style>

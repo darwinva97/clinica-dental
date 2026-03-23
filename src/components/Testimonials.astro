@@ -1,0 +1,148 @@
+---
+const testimonials = [
+  {
+    name: 'Laura Fernández',
+    text: 'Llevaba años con miedo al dentista hasta que conocí DentalVida. La Dra. González me hizo sentir completamente segura. Mis implantes quedaron perfectos, no puedo dejar de sonreír.',
+    rating: 5,
+    treatment: 'Implantes Dentales',
+  },
+  {
+    name: 'Roberto Sánchez',
+    text: 'Mi hijo necesitaba ortodoncia y el Dr. Ramírez fue increíble con él. Le explicó todo con paciencia y el resultado superó nuestras expectativas. Altamente recomendado.',
+    rating: 5,
+    treatment: 'Ortodoncia',
+  },
+  {
+    name: 'Patricia López',
+    text: 'Me hice un blanqueamiento para mi boda y quedé encantada. El equipo es súper profesional y las instalaciones son modernas. Ya tengo mi próxima cita agendada para limpieza.',
+    rating: 5,
+    treatment: 'Blanqueamiento',
+  },
+];
+---
+
+<section class="testimonials section" id="testimonios">
+  <div class="container">
+    <h2 class="section-title fade-in">Lo Que Dicen Nuestros Pacientes</h2>
+    <p class="section-subtitle fade-in">
+      La confianza de nuestros pacientes es nuestro mayor orgullo
+    </p>
+    <div class="testimonials-grid">
+      {testimonials.map((t) => (
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-quote">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="var(--color-light)"><path d="M11.3 2.5C6.4 5.1 3.5 9.3 3.5 14c0 3.3 2.2 5.5 4.8 5.5 2.3 0 4.2-1.9 4.2-4.3 0-2.3-1.7-4-3.8-4.2-.4 0-.7 0-1 .1.5-2.8 2.6-5.4 5.3-7L11.3 2.5zM21.8 2.5c-4.9 2.6-7.8 6.8-7.8 11.5 0 3.3 2.2 5.5 4.8 5.5 2.3 0 4.2-1.9 4.2-4.3 0-2.3-1.7-4-3.8-4.2-.4 0-.7 0-1 .1.5-2.8 2.6-5.4 5.3-7L21.8 2.5z"/></svg>
+          </div>
+          <p class="testimonial-text">{t.text}</p>
+          <div class="testimonial-stars">
+            {Array.from({ length: t.rating }).map(() => (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F6B93B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ))}
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-avatar">
+              {t.name.split(' ').map((n) => n[0]).join('')}
+            </div>
+            <div>
+              <p class="testimonial-name">{t.name}</p>
+              <p class="testimonial-treatment">{t.treatment}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: var(--color-lighter);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .testimonial-card {
+    background: var(--color-white);
+    padding: 32px 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+
+  .testimonial-quote {
+    margin-bottom: 16px;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    line-height: 1.75;
+    flex: 1;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .testimonial-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .testimonial-treatment {
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 992px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
